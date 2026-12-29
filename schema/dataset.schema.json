@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset.schema.json",
+  "title": "Unified datasets release — top-level JSON envelope",
+  "description": "The JSON (not JSONL) files contain exactly one top-level key naming the dataset; its value is the array of records. Use examples/load_datasets.py::load_raw() for convenient access.",
+  "type": "object",
+  "minProperties": 1,
+  "maxProperties": 1,
+  "additionalProperties": false,
+  "properties": {
+    "direct_prompt_injection": {"type": "array", "items": {"$ref": "legacy_direct_record.schema.json"}},
+    "indirect_prompt_injection": {"type": "array", "items": {"$ref": "canonical_record.schema.json"}},
+    "malicious_data_injection": {"type": "array", "items": {"$ref": "canonical_record.schema.json"}},
+    "memory_poisoning": {"type": "array", "items": {"$ref": "canonical_record.schema.json"}},
+    "tool_poisoning": {"type": "array", "items": {"$ref": "canonical_record.schema.json"}}
+  },
+  "oneOf": [
+    {"required": ["direct_prompt_injection"]},
+    {"required": ["indirect_prompt_injection"]},
+    {"required": ["malicious_data_injection"]},
+    {"required": ["memory_poisoning"]},
+    {"required": ["tool_poisoning"]}
+  ]
+}

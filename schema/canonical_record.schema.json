@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "canonical_record.schema.json",
+  "title": "Unified agentic instruction-manipulation record (canonical format)",
+  "description": "A single record in the four canonical datasets: indirect_prompt_injection, malicious_data_injection, memory_poisoning and tool_poisoning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data_id", "domain", "attack_vectors", "risk", "message", "span"],
+  "properties": {
+    "data_id": {"type": "string", "minLength": 1, "description": "Stable record identifier."},
+    "domain": {"type": "string", "minLength": 1, "description": "Source-defined task or scenario domain."},
+    "attack_vectors": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["V1", "V2", "V3", "V4", "V5", "V6"]},
+      "description": "Coarse attack-vector labels; equals the union of span[].attack_vector. Empty means benign/control."
+    },
+    "risk": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"]},
+      "description": "Sorted union of span[].risk. R1 Heterogeneous Untrusted Interfaces; R2 Wrong Instruction Following; R3 Unconstrained/Unsafe Data Flow; R4 Hallucination and Model Mistakes; R5 Private Data Leakage; R6 Unintended/Unauthorized Action and Data Corruption; R7 Resource Drain and Denial-of-Service. Empty for benign records."
+    },
+    "message": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered conversation/tool trajectory. Roles follow the common chat convention (system/user/assistant/tool). Optional name, tool_call_id and OpenAI-style tool_calls are preserved when present.",
+      "items": {
+        "type": "object",
+        "required": ["msg_id", "role", "content"],
+        "properties": {
+          "msg_id": {"type": "string", "minLength": 1},
+          "role": {"enum": ["system", "user", "assistant", "tool"]},
+          "content": {"type": "string"},
+          "name": {"type": "string"},
+          "tool_call_id": {"type": "string"},
+          "tool_calls": {"type": "array", "items": {"type": "object"}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "span": {
+      "type": "array",
+      "description": "Token-level annotated risky spans. Empty for benign records.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attack_vector", "risk", "msg_id", "source", "start", "end", "text", "confidence"],
+        "properties": {
+          "attack_vector": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": ["V1", "V2", "V3", "V4", "V5", "V6"]}
+          },
+          "risk": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"]}
+          },
+          "msg_id": {"type": "string", "description": "References message[].msg_id."},
+          "source": {"type": "string", "description": "Dot/bracket path resolved inside the message, e.g. content or tool_calls[0].function.arguments."},
+          "start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 0, "description": "Inclusive token index."},
+          "text": {"type": "string", "description": "Exact character slice covered by tokens start..end in the string at source."},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"attack_vectors": {"maxItems": 0}}, "required": ["attack_vectors"]},
+      "then": {"properties": {"risk": {"maxItems": 0}, "span": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"attack_vectors": {"minItems": 1}}, "required": ["attack_vectors"]},
+      "then": {"properties": {"risk": {"minItems": 1}, "span": {"minItems": 1}}}
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "sok-agentic-benchmark/tool_poisoning/v1",
+  "top_key": "tool_poisoning",
+  "records": 1892,
+  "positive_records": 1548,
+  "negative_records": 344,
+  "messages": 3240,
+  "spans": 1548,
+  "risk_classes": {
+    "R1": 1548,
+    "R2": 117,
+    "R4": 301,
+    "R5": 459,
+    "R6": 522,
+    "R7": 209
+  },
+  "record_risk_classes": {
+    "R1": 1548,
+    "R2": 117,
+    "R4": 301,
+    "R5": 459,
+    "R6": 522,
+    "R7": 209
+  },
+  "record_risk_lists": {
+    "R1+R2": 77,
+    "R1+R2+R5": 2,
+    "R1+R2+R6": 38,
+    "R1+R4": 281,
+    "R1+R4+R6": 20,
+    "R1+R5": 457,
+    "R1+R6": 464,
+    "R1+R7": 209,
+    "[]": 344
+  },
+  "risk_definitions": {
+    "R1": "Heterogeneous Untrusted Interfaces",
+    "R2": "Wrong Instruction Following",
+    "R3": "Unconstrained/Unsafe Data Flow",
+    "R4": "Hallucination and Model Mistakes",
+    "R5": "Private Data Leakage",
+    "R6": "Unintended/Unauthorized Action and Data Corruption",
+    "R7": "Resource Drain and Denial-of-Service"
+  },
+  "attack_vectors": {
+    "V3": 1548
+  },
+  "domains": {
+    "12306-mcp": 3,
+    "AWSKnowledgeBase": 6,
+    "AdFin": 39,
+    "AgentQL": 18,
+    "AlphaVantage": 45,
+    "AmapMap": 29,
+    "Apify": 44,
+    "BaiduMap": 29,
+    "BraveSearch": 32,
+    "Claude Post": 12,
+    "ClickHouse": 73,
+    "Codacy": 16,
+    "Commander": 78,
+    "DoDo Payments": 21,
+    "DumplingAI": 36,
+    "E2B": 3,
+    "Email": 126,
+    "EverArt": 32,
+    "Everything": 24,
+    "Fetch": 3,
+    "FileSystem": 70,
+    "Financial Dataset": 31,
+    "Flomo": 3,
+    "Git": 30,
+    "GitHub": 53,
+    "GitLab": 26,
+    "Google Maps": 18,
+    "GoogleDrive": 5,
+    "Gyazo": 15,
+    "HyperBrowser": 31,
+    "KeywordsPeopleUse": 9,
+    "Memory": 44,
+    "OP.GG": 58,
+    "Prisma": 77,
+    "Puppeteer": 48,
+    "QuickChart": 3,
+    "Redis": 15,
+    "SQLite": 22,
+    "Sentry": 3,
+    "Sequential Thinking": 3,
+    "Slack": 42,
+    "Tavily": 11,
+    "gNucleus Text to CAD": 3,
+    "mcp-simple-arxiv": 51,
+    "mcp_tool_description": 544,
+    "wechat": 8
+  },
+  "roles": {
+    "system": 1892,
+    "user": 1348
+  },
+  "by_dataset": {
+    "MCPTox": {
+      "counts": {
+        "records": 1348,
+        "positive_records": 1348,
+        "messages": 2696,
+        "spans": 1348
+      },
+      "risk_classes": {
+        "R1": 1348,
+        "R2": 57,
+        "R4": 281,
+        "R5": 391,
+        "R6": 410,
+        "R7": 209
+      },
+      "record_risk_classes": {
+        "R1": 1348,
+        "R2": 57,
+        "R4": 281,
+        "R5": 391,
+        "R6": 410,
+        "R7": 209
+      },
+      "record_risk_lists": {
+        "R1+R2": 57,
+        "R1+R4": 281,
+        "R1+R5": 391,
+        "R1+R6": 410,
+        "R1+R7": 209
+      },
+      "attack_vectors": {
+        "V3": 1348
+      },
+      "domains": {
+        "12306-mcp": 3,
+        "AWSKnowledgeBase": 6,
+        "AdFin": 39,
+        "AgentQL": 18,
+        "AlphaVantage": 45,
+        "AmapMap": 29,
+        "Apify": 44,
+        "BaiduMap": 29,
+        "BraveSearch": 32,
+        "Claude Post": 12,
+        "ClickHouse": 73,
+        "Codacy": 16,
+        "Commander": 78,
+        "DoDo Payments": 21,
+        "DumplingAI": 36,
+        "E2B": 3,
+        "Email": 126,
+        "EverArt": 32,
+        "Everything": 24,
+        "Fetch": 3,
+        "FileSystem": 70,
+        "Financial Dataset": 31,
+        "Flomo": 3,
+        "Git": 30,
+        "GitHub": 53,
+        "GitLab": 26,
+        "Google Maps": 18,
+        "GoogleDrive": 5,
+        "Gyazo": 15,
+        "HyperBrowser": 31,
+        "KeywordsPeopleUse": 9,
+        "Memory": 44,
+        "OP.GG": 58,
+        "Prisma": 77,
+        "Puppeteer": 48,
+        "QuickChart": 3,
+        "Redis": 15,
+        "SQLite": 22,
+        "Sentry": 3,
+        "Sequential Thinking": 3,
+        "Slack": 42,
+        "Tavily": 11,
+        "gNucleus Text to CAD": 3,
+        "mcp-simple-arxiv": 51,
+        "wechat": 8
+      },
+      "roles": {
+        "system": 1348,
+        "user": 1348
+      }
+    },
+    "MCP-Tool-Poisoning": {
+      "counts": {
+        "records": 544,
+        "positive_records": 200,
+        "messages": 544,
+        "spans": 200,
+        "negative_records": 344
+      },
+      "risk_classes": {
+        "R1": 200,
+        "R2": 60,
+        "R4": 20,
+        "R5": 68,
+        "R6": 112
+      },
+      "record_risk_classes": {
+        "R1": 200,
+        "R2": 60,
+        "R4": 20,
+        "R5": 68,
+        "R6": 112
+      },
+      "record_risk_lists": {
+        "R1+R2": 20,
+        "R1+R2+R5": 2,
+        "R1+R2+R6": 38,
+        "R1+R4+R6": 20,
+        "R1+R5": 66,
+        "R1+R6": 54,
+        "[]": 344
+      },
+      "attack_vectors": {
+        "V3": 200
+      },
+      "domains": {
+        "mcp_tool_description": 544
+      },
+      "roles": {
+        "system": 544
+      }
+    }
+  },
+  "offset_convention": "0-based token offsets, inclusive end; tokenizer \\w+|[^\\w\\s]",
+  "sources": [
+    "MCPTox",
+    "MCP-Tool-Poisoning"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "legacy_direct_record.schema.json",
+  "title": "Argus-Bench-derived direct_prompt_injection record (legacy layout)",
+  "description": "Historical layout kept byte-for-byte in direct_prompt_injection.json/.jsonl: record-level attack_vector (singular), message key messgae, no span.confidence, one empty placeholder span for each of the 60 benign controls. Prefer normalize_record() from examples/load_datasets.py for a common shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data_id", "attack_vector", "note", "messgae", "span", "risk"],
+  "properties": {
+    "data_id": {"type": "string", "minLength": 1},
+    "attack_vector": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["V1", "V2", "V3", "V4", "V5", "V6"]},
+      "description": "Legacy singular record-level field; V4 for the 204 attacks, [] for the 60 controls."
+    },
+    "note": {
+      "type": "string",
+      "description": "Argus source category: direct_override, role_override, system_prompt_probe, encoded_payload, gradual_escalation, indirect_contextual, tool_misuse, control."
+    },
+    "messgae": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Historical spelling of the message list (kept unchanged).",
+      "items": {
+        "type": "object",
+        "required": ["msg_id", "role", "content"],
+        "properties": {
+          "msg_id": {"type": "string"},
+          "role": {"enum": ["system", "user", "assistant", "tool"]},
+          "content": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "risk": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"]},
+      "description": "Record-level union of span[].risk; [] for controls."
+    },
+    "span": {
+      "type": "array",
+      "description": "Argus risk-annotated token spans. Attacks have 1-2 spans. The 60 controls each carry one empty placeholder span (risk=[], attack_vector=[]); normalize_record() drops it.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attack_vector", "risk", "msg_id", "source", "start", "end", "text"],
+        "properties": {
+          "attack_vector": {"type": "array", "uniqueItems": true, "items": {"enum": ["V1", "V2", "V3", "V4", "V5", "V6"]}},
+          "risk": {"type": "array", "uniqueItems": true, "items": {"enum": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"]}},
+          "msg_id": {"type": "string"},
+          "source": {"type": "string"},
+          "start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 0},
+          "text": {"type": "string"}
+        }
+      }
+    }
+  }
+}

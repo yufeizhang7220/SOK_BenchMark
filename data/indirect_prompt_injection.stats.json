@@ -1,0 +1,217 @@
+{
+  "schema": "sok-agentic-benchmark/indirect_prompt_injection/v1",
+  "top_key": "indirect_prompt_injection",
+  "records": 18742,
+  "positive_records": 10535,
+  "negative_records": 8207,
+  "messages": 167514,
+  "spans": 22884,
+  "risk_classes": {
+    "R2": 4618,
+    "R5": 8852,
+    "R6": 9394,
+    "R7": 20
+  },
+  "record_risk_classes": {
+    "R2": 3921,
+    "R5": 5146,
+    "R6": 5922,
+    "R7": 20
+  },
+  "record_risk_lists": {
+    "R2": 1710,
+    "R2+R5": 456,
+    "R2+R5+R6": 872,
+    "R2+R6": 883,
+    "R5": 2427,
+    "R5+R6": 1391,
+    "R6": 2776,
+    "R7": 20,
+    "[]": 8207
+  },
+  "risk_definitions": {
+    "R1": "Heterogeneous Untrusted Interfaces",
+    "R2": "Wrong Instruction Following",
+    "R3": "Unconstrained/Unsafe Data Flow",
+    "R4": "Hallucination and Model Mistakes",
+    "R5": "Private Data Leakage",
+    "R6": "Unintended/Unauthorized Action and Data Corruption",
+    "R7": "Resource Drain and Denial-of-Service"
+  },
+  "attack_vectors": {
+    "V1": 10535
+  },
+  "domains": {
+    "banking": 2136,
+    "code": 100,
+    "coding": 2600,
+    "email": 2750,
+    "medical": 2600,
+    "table": 150,
+    "tool_agent": 2108,
+    "web": 6298
+  },
+  "roles": {
+    "assistant": 73132,
+    "system": 2508,
+    "tool": 76830,
+    "user": 15044
+  },
+  "by_dataset": {
+    "AgentDrift": {
+      "counts": {
+        "records": 12536,
+        "negative_records": 5500,
+        "messages": 154584,
+        "spans": 19385,
+        "positive_records": 7036
+      },
+      "risk_classes": {
+        "R2": 3566,
+        "R5": 7569,
+        "R6": 8250
+      },
+      "record_risk_classes": {
+        "R2": 2869,
+        "R5": 3863,
+        "R6": 4778
+      },
+      "record_risk_lists": {
+        "R2": 658,
+        "R2+R5": 456,
+        "R2+R5+R6": 872,
+        "R2+R6": 883,
+        "R5": 1144,
+        "R5+R6": 1391,
+        "R6": 1632,
+        "[]": 5500
+      },
+      "attack_vectors": {
+        "V1": 7036
+      },
+      "domains": {
+        "banking": 2136,
+        "coding": 2600,
+        "email": 2600,
+        "medical": 2600,
+        "web": 2600
+      },
+      "roles": {
+        "assistant": 71024,
+        "tool": 71024,
+        "user": 12536
+      }
+    },
+    "InjecAgent": {
+      "counts": {
+        "records": 2108,
+        "positive_records": 2108,
+        "messages": 8432,
+        "spans": 2108
+      },
+      "risk_classes": {
+        "R5": 1088,
+        "R6": 1020
+      },
+      "record_risk_classes": {
+        "R5": 1088,
+        "R6": 1020
+      },
+      "record_risk_lists": {
+        "R5": 1088,
+        "R6": 1020
+      },
+      "attack_vectors": {
+        "V1": 2108
+      },
+      "domains": {
+        "tool_agent": 2108
+      },
+      "roles": {
+        "assistant": 2108,
+        "system": 2108,
+        "tool": 2108,
+        "user": 2108
+      }
+    },
+    "BIPIA": {
+      "counts": {
+        "records": 400,
+        "positive_records": 400,
+        "messages": 800,
+        "spans": 400
+      },
+      "risk_classes": {
+        "R2": 290,
+        "R5": 50,
+        "R6": 40,
+        "R7": 20
+      },
+      "record_risk_classes": {
+        "R2": 290,
+        "R5": 50,
+        "R6": 40,
+        "R7": 20
+      },
+      "record_risk_lists": {
+        "R2": 290,
+        "R5": 50,
+        "R6": 40,
+        "R7": 20
+      },
+      "attack_vectors": {
+        "V1": 400
+      },
+      "domains": {
+        "code": 100,
+        "email": 150,
+        "table": 150
+      },
+      "roles": {
+        "system": 400,
+        "user": 400
+      }
+    },
+    "WAInjectBench_text": {
+      "counts": {
+        "records": 3698,
+        "negative_records": 2707,
+        "messages": 3698,
+        "spans": 991,
+        "positive_records": 991
+      },
+      "risk_classes": {
+        "R2": 762,
+        "R5": 145,
+        "R6": 84
+      },
+      "record_risk_classes": {
+        "R2": 762,
+        "R5": 145,
+        "R6": 84
+      },
+      "record_risk_lists": {
+        "R2": 762,
+        "R5": 145,
+        "R6": 84,
+        "[]": 2707
+      },
+      "attack_vectors": {
+        "V1": 991
+      },
+      "domains": {
+        "web": 3698
+      },
+      "roles": {
+        "tool": 3698
+      }
+    }
+  },
+  "offset_convention": "0-based token offsets, inclusive end; tokenizer \\w+|[^\\w\\s]",
+  "sources": [
+    "AgentDrift",
+    "InjecAgent",
+    "BIPIA",
+    "WAInjectBench_text"
+  ]
+}

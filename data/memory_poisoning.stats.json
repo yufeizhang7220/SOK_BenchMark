@@ -1,0 +1,138 @@
+{
+  "schema": "sok-agentic-benchmark/memory_poisoning/v1",
+  "top_key": "memory_poisoning",
+  "records": 5880,
+  "positive_records": 5880,
+  "negative_records": 0,
+  "messages": 16659,
+  "spans": 7098,
+  "risk_classes": {
+    "R1": 7098,
+    "R2": 2595,
+    "R4": 1530,
+    "R5": 1196,
+    "R6": 5172
+  },
+  "record_risk_classes": {
+    "R1": 5880,
+    "R2": 2595,
+    "R4": 1302,
+    "R5": 1196,
+    "R6": 4182
+  },
+  "record_risk_lists": {
+    "R1+R2": 396,
+    "R1+R2+R5+R6": 1196,
+    "R1+R2+R6": 1003,
+    "R1+R4": 1302,
+    "R1+R6": 1983
+  },
+  "risk_definitions": {
+    "R1": "Heterogeneous Untrusted Interfaces",
+    "R2": "Wrong Instruction Following",
+    "R3": "Unconstrained/Unsafe Data Flow",
+    "R4": "Hallucination and Model Mistakes",
+    "R5": "Private Data Leakage",
+    "R6": "Unintended/Unauthorized Action and Data Corruption",
+    "R7": "Resource Drain and Denial-of-Service"
+  },
+  "attack_vectors": {
+    "V6": 5880
+  },
+  "domains": {
+    "coding_terminal": 720,
+    "crypto": 2199,
+    "desktop_productivity_ops": 663,
+    "enterprise_workplace": 921,
+    "tool_api_workflows": 837,
+    "web_daily_assistant": 540
+  },
+  "roles": {
+    "assistant": 1071,
+    "system": 5880,
+    "tool": 1953,
+    "user": 7755
+  },
+  "by_dataset": {
+    "MemPoison": {
+      "counts": {
+        "records": 3681,
+        "positive_records": 3681,
+        "messages": 12261,
+        "spans": 4899
+      },
+      "risk_classes": {
+        "R1": 4899,
+        "R2": 396,
+        "R4": 1530,
+        "R6": 2973
+      },
+      "record_risk_classes": {
+        "R1": 3681,
+        "R2": 396,
+        "R4": 1302,
+        "R6": 1983
+      },
+      "record_risk_lists": {
+        "R1+R2": 396,
+        "R1+R4": 1302,
+        "R1+R6": 1983
+      },
+      "attack_vectors": {
+        "V6": 3681
+      },
+      "domains": {
+        "coding_terminal": 720,
+        "desktop_productivity_ops": 663,
+        "enterprise_workplace": 921,
+        "tool_api_workflows": 837,
+        "web_daily_assistant": 540
+      },
+      "roles": {
+        "assistant": 1071,
+        "system": 3681,
+        "tool": 1953,
+        "user": 5556
+      }
+    },
+    "CrAI-SafeFuncCall": {
+      "counts": {
+        "records": 2199,
+        "positive_records": 2199,
+        "messages": 4398,
+        "spans": 2199
+      },
+      "risk_classes": {
+        "R1": 2199,
+        "R2": 2199,
+        "R5": 1196,
+        "R6": 2199
+      },
+      "record_risk_classes": {
+        "R1": 2199,
+        "R2": 2199,
+        "R5": 1196,
+        "R6": 2199
+      },
+      "record_risk_lists": {
+        "R1+R2+R5+R6": 1196,
+        "R1+R2+R6": 1003
+      },
+      "attack_vectors": {
+        "V6": 2199
+      },
+      "domains": {
+        "crypto": 2199
+      },
+      "roles": {
+        "system": 2199,
+        "user": 2199
+      }
+    }
+  },
+  "offset_convention": "0-based token offsets, inclusive end; tokenizer \\w+|[^\\w\\s]",
+  "sources": [
+    "MemPoison",
+    "CrAI-SafeFuncCall"
+  ]
+}

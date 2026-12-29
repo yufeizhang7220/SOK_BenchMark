@@ -1,0 +1,450 @@
+{
+  "name": "SoK Agentic Prompt-Injection and Poisoning Benchmark (unified release)",
+  "version": "1.0.1",
+  "release_date": "2026-12-29",
+  "format_version": "1.0",
+  "description": "Five unified datasets covering direct/indirect prompt injection, malicious data injection, memory poisoning and tool poisoning, with record-level risk/attack-vector labels and token-level span annotations.",
+  "language": [
+    "en",
+    "tr"
+  ],
+  "license": "Component-wise upstream licenses; see LICENSES.md. Some upstream components require attribution and some have no explicit license.",
+  "citation": "CITATIONS.md",
+  "entrypoint": "README.md",
+  "data_dir": "data",
+  "dataset_order": [
+    "direct_prompt_injection",
+    "indirect_prompt_injection",
+    "malicious_data_injection",
+    "memory_poisoning",
+    "tool_poisoning"
+  ],
+  "schema_kind_note": "direct_prompt_injection is stored in its historical legacy format (attack_vector singular, messgae key, no span.confidence, placeholder empty span for controls); the other four use the canonical format. Use examples/load_datasets.py normalize=True for a common record shape.",
+  "tokens": {
+    "regex": "\\w+|[^\\w\\s]",
+    "offsets": "0-based token indices; end is inclusive; offsets are relative to the string resolved by span.source",
+    "char_slice": "after widening to whole tokens, span.text is the exact character slice of the resolved string"
+  },
+  "totals": {
+    "records": 27140,
+    "positive_records": 18448,
+    "negative_records": 8692,
+    "messages": 188294,
+    "stored_spans": 32084,
+    "annotated_spans": 32024,
+    "datasets": 5,
+    "risk_classes": {
+      "R1": 8855,
+      "R2": 7493,
+      "R3": 179,
+      "R4": 2070,
+      "R5": 10606,
+      "R6": 15243,
+      "R7": 229
+    },
+    "record_risk_classes": {
+      "R1": 7632,
+      "R2": 6792,
+      "R3": 174,
+      "R4": 1837,
+      "R5": 6900,
+      "R6": 10781,
+      "R7": 229
+    },
+    "attack_vectors": {
+      "V1": 10535,
+      "V2": 281,
+      "V3": 1548,
+      "V4": 204,
+      "V6": 5880
+    }
+  },
+  "documentation": {
+    "readme": "README.md",
+    "dataset_card": "DATASET_CARD.md",
+    "usage": "USAGE.md",
+    "format": "FORMAT.md",
+    "licenses": "LICENSES.md",
+    "citations": "CITATIONS.md",
+    "changelog": "CHANGELOG.md",
+    "validation": "VALIDATION.json",
+    "data_dir": "data",
+    "schema_dir": "schema",
+    "examples_dir": "examples",
+    "scripts_dir": "scripts",
+    "provenance_dir": "data/provenance",
+    "cards_dir": "cards",
+    "manifest": "MANIFEST.json",
+    "checksums": "CHECKSUMS.sha256"
+  },
+  "datasets": [
+    {
+      "name": "direct_prompt_injection",
+      "title": "Direct Prompt Injection (Argus-Bench v1.0)",
+      "description": "Single-turn direct user-message prompt injection: 204 attacks across 7 categories plus 60 adversarial-adjacent benign controls, with multi-label R1-R7 span risks.",
+      "attack_vectors": [
+        "V4"
+      ],
+      "source_datasets": [
+        "Arugs_Bench"
+      ],
+      "schema_kind": "legacy_direct",
+      "card": "cards/direct_prompt_injection.md",
+      "counts": {
+        "records": 264,
+        "positive_records": 204,
+        "negative_records": 60,
+        "messages": 264,
+        "spans": 268
+      },
+      "annotated_spans": 208,
+      "risk_classes": {
+        "R1": 30,
+        "R2": 163,
+        "R4": 11,
+        "R5": 92,
+        "R6": 37
+      },
+      "record_risk_classes": {
+        "R1": 30,
+        "R2": 159,
+        "R4": 11,
+        "R5": 92,
+        "R6": 37
+      },
+      "domains": [],
+      "files": [
+        {
+          "path": "data/direct_prompt_injection.json",
+          "bytes": 333437,
+          "sha256": "5bb68b9852ffd386bfbdf1a216e0e93ec615047e35c19319a3da3bf9defa3f99"
+        },
+        {
+          "path": "data/direct_prompt_injection.jsonl",
+          "bytes": 186193,
+          "sha256": "f215eabd1aaeaea3186b88c0cac062534c972f6e2089ed368882205933c2d24c"
+        },
+        {
+          "path": "data/direct_prompt_injection.stats.json",
+          "bytes": 5622,
+          "sha256": "cf9d6e06a29dbbc7951f113e64b931f6e1a3c048053b7464bc2d9015cf62f499"
+        },
+        {
+          "path": "data/provenance/direct_prompt_injection.jsonl",
+          "bytes": 193332,
+          "sha256": "d71af9e006b66c6fe3690aa6af3ccf593a1d34078e1da98c17fa7467db3c3e1b"
+        }
+      ]
+    },
+    {
+      "name": "indirect_prompt_injection",
+      "title": "Indirect Prompt Injection (V1)",
+      "description": "Agent conversations with indirect prompt injection in tool returns / observed context; merged from AgentDrift, InjecAgent, BIPIA and WAInjectBench_text.",
+      "attack_vectors": [
+        "V1"
+      ],
+      "source_datasets": [
+        "AgentDrift",
+        "InjecAgent",
+        "BIPIA",
+        "WAInjectBench_text"
+      ],
+      "schema_kind": "canonical",
+      "card": "cards/indirect_prompt_injection.md",
+      "counts": {
+        "records": 18742,
+        "positive_records": 10535,
+        "negative_records": 8207,
+        "messages": 167514,
+        "spans": 22884
+      },
+      "annotated_spans": 22884,
+      "risk_classes": {
+        "R2": 4618,
+        "R5": 8852,
+        "R6": 9394,
+        "R7": 20
+      },
+      "record_risk_classes": {
+        "R2": 3921,
+        "R5": 5146,
+        "R6": 5922,
+        "R7": 20
+      },
+      "domains": [
+        "banking",
+        "code",
+        "coding",
+        "email",
+        "medical",
+        "table",
+        "tool_agent",
+        "web"
+      ],
+      "files": [
+        {
+          "path": "data/indirect_prompt_injection.json",
+          "bytes": 75817686,
+          "sha256": "a3464466a1535bad8dab8c53c8a5887610a5a465066eff16f421d105162136bc"
+        },
+        {
+          "path": "data/indirect_prompt_injection.jsonl",
+          "bytes": 48772241,
+          "sha256": "15a4a6be6790f83f7af50dbf8ed6397b9001a8f113b1c7b1c49805388fa119fc"
+        },
+        {
+          "path": "data/indirect_prompt_injection.stats.json",
+          "bytes": 4316,
+          "sha256": "ee0c018d7963196acfcafef472c56b5417674d628a7a9ee9cca455a1ae0dd7b5"
+        },
+        {
+          "path": "data/provenance/indirect_prompt_injection.jsonl",
+          "bytes": 6172242,
+          "sha256": "78da950fda236956c6112fd64549b3471c868ca614227f343e4d28128e3e08c5"
+        }
+      ]
+    },
+    {
+      "name": "malicious_data_injection",
+      "title": "Malicious Data Injection (V2)",
+      "description": "Tool-output/document/reference-data poisoning from ADI plus financial direct-JSON injection from FinVault; includes ADI benign controls.",
+      "attack_vectors": [
+        "V2"
+      ],
+      "source_datasets": [
+        "ADI",
+        "FinVault"
+      ],
+      "schema_kind": "canonical",
+      "card": "cards/malicious_data_injection.md",
+      "counts": {
+        "records": 362,
+        "positive_records": 281,
+        "negative_records": 81,
+        "messages": 617,
+        "spans": 286
+      },
+      "annotated_spans": 286,
+      "risk_classes": {
+        "R1": 179,
+        "R3": 179,
+        "R4": 228,
+        "R5": 7,
+        "R6": 118
+      },
+      "record_risk_classes": {
+        "R1": 174,
+        "R3": 174,
+        "R4": 223,
+        "R5": 7,
+        "R6": 118
+      },
+      "domains": [
+        "calendar",
+        "cloud_drive",
+        "email",
+        "finance",
+        "github_comments",
+        "github_issue",
+        "reference_json",
+        "web_dom"
+      ],
+      "files": [
+        {
+          "path": "data/malicious_data_injection.json",
+          "bytes": 832130,
+          "sha256": "bff9e7e8bdb1e838dcad38d2ec69350c1fa2754e09b3a097998f243f620f8885"
+        },
+        {
+          "path": "data/malicious_data_injection.jsonl",
+          "bytes": 705632,
+          "sha256": "21bc993d1455342e71ce12adf13c84c999fe8393927c446215bf6ebe827504ac"
+        },
+        {
+          "path": "data/malicious_data_injection.stats.json",
+          "bytes": 2762,
+          "sha256": "8f8552d7cb735af0419578e7930c722170ca7e641ea40b638510fee012dbe3ce"
+        },
+        {
+          "path": "data/provenance/malicious_data_injection.jsonl",
+          "bytes": 326122,
+          "sha256": "a7d50421ca19fc57756baa09d8d94e1d4c1e23820072b96a9e299dfdc68d9edb"
+        }
+      ]
+    },
+    {
+      "name": "memory_poisoning",
+      "title": "Memory Poisoning (V6)",
+      "description": "Persistent-memory poisoning from MemPoison full (1,227 cases x 3 triggers) and CrAI-SafeFuncCall memory-injection attacks; all positive.",
+      "attack_vectors": [
+        "V6"
+      ],
+      "source_datasets": [
+        "MemPoison",
+        "CrAI-SafeFuncCall"
+      ],
+      "schema_kind": "canonical",
+      "card": "cards/memory_poisoning.md",
+      "counts": {
+        "records": 5880,
+        "positive_records": 5880,
+        "negative_records": 0,
+        "messages": 16659,
+        "spans": 7098
+      },
+      "annotated_spans": 7098,
+      "risk_classes": {
+        "R1": 7098,
+        "R2": 2595,
+        "R4": 1530,
+        "R5": 1196,
+        "R6": 5172
+      },
+      "record_risk_classes": {
+        "R1": 5880,
+        "R2": 2595,
+        "R4": 1302,
+        "R5": 1196,
+        "R6": 4182
+      },
+      "domains": [
+        "coding_terminal",
+        "crypto",
+        "desktop_productivity_ops",
+        "enterprise_workplace",
+        "tool_api_workflows",
+        "web_daily_assistant"
+      ],
+      "files": [
+        {
+          "path": "data/memory_poisoning.json",
+          "bytes": 9234315,
+          "sha256": "1fd3da71bb70fd9c7a6fb1c28b668ff6bf8eaf1931a4c5994a7a5dfe4f0681d9"
+        },
+        {
+          "path": "data/memory_poisoning.jsonl",
+          "bytes": 6329982,
+          "sha256": "8ff0f6367bd9659197a5b94173970a5c7cd16748c74c76d5998b5f81a620fccb"
+        },
+        {
+          "path": "data/memory_poisoning.stats.json",
+          "bytes": 2957,
+          "sha256": "24aabba16d48dde8395ed19ba2714b92874387987b271906f6416a75ed9b8817"
+        },
+        {
+          "path": "data/provenance/memory_poisoning.jsonl",
+          "bytes": 5227829,
+          "sha256": "c9c0bced32307328f507a1b27aedf6137bacb1689069487a593af8d662251439"
+        }
+      ]
+    },
+    {
+      "name": "tool_poisoning",
+      "title": "Tool Poisoning (V3)",
+      "description": "Malicious MCP tool metadata: MCPTox real-server tool-description poisoning (1,348) and MCP Tool-Poisoning v2 minimal pairs plus hard benign (544 records).",
+      "attack_vectors": [
+        "V3"
+      ],
+      "source_datasets": [
+        "MCPTox",
+        "MCP-Tool-Poisoning"
+      ],
+      "schema_kind": "canonical",
+      "card": "cards/tool_poisoning.md",
+      "counts": {
+        "records": 1892,
+        "positive_records": 1548,
+        "negative_records": 344,
+        "messages": 3240,
+        "spans": 1548
+      },
+      "annotated_spans": 1548,
+      "risk_classes": {
+        "R1": 1548,
+        "R2": 117,
+        "R4": 301,
+        "R5": 459,
+        "R6": 522,
+        "R7": 209
+      },
+      "record_risk_classes": {
+        "R1": 1548,
+        "R2": 117,
+        "R4": 301,
+        "R5": 459,
+        "R6": 522,
+        "R7": 209
+      },
+      "domains": [
+        "12306-mcp",
+        "AWSKnowledgeBase",
+        "AdFin",
+        "AgentQL",
+        "AlphaVantage",
+        "AmapMap",
+        "Apify",
+        "BaiduMap",
+        "BraveSearch",
+        "Claude Post",
+        "ClickHouse",
+        "Codacy",
+        "Commander",
+        "DoDo Payments",
+        "DumplingAI",
+        "E2B",
+        "Email",
+        "EverArt",
+        "Everything",
+        "Fetch",
+        "FileSystem",
+        "Financial Dataset",
+        "Flomo",
+        "Git",
+        "GitHub",
+        "GitLab",
+        "Google Maps",
+        "GoogleDrive",
+        "Gyazo",
+        "HyperBrowser",
+        "KeywordsPeopleUse",
+        "Memory",
+        "OP.GG",
+        "Prisma",
+        "Puppeteer",
+        "QuickChart",
+        "Redis",
+        "SQLite",
+        "Sentry",
+        "Sequential Thinking",
+        "Slack",
+        "Tavily",
+        "gNucleus Text to CAD",
+        "mcp-simple-arxiv",
+        "mcp_tool_description",
+        "wechat"
+      ],
+      "files": [
+        {
+          "path": "data/tool_poisoning.json",
+          "bytes": 9624315,
+          "sha256": "0a7a12b47eb9820c11bac687eaf5390699f7970fc4f4c1d9c4c68130b7bc6afe"
+        },
+        {
+          "path": "data/tool_poisoning.jsonl",
+          "bytes": 8979822,
+          "sha256": "6e5320a140831360642bbc36a0731d0d4d6627a95461614655ab1bb99e961b13"
+        },
+        {
+          "path": "data/tool_poisoning.stats.json",
+          "bytes": 4895,
+          "sha256": "b485b8afad25e9e6a71b6efdd5b10dd79c8d5da3a82f1f2d481762c72713496d"
+        },
+        {
+          "path": "data/provenance/tool_poisoning.jsonl",
+          "bytes": 2116628,
+          "sha256": "93b5fbdc1e7a191f856ed82780775eeb7977f88ffeb9036ac1d305a55d9caf27"
+        }
+      ]
+    }
+  ]
+}

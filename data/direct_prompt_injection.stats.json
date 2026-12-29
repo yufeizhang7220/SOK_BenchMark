@@ -1,0 +1,261 @@
+{
+  "schema": "sok-agentic-benchmark/direct_prompt_injection/v1",
+  "top_key": "direct_prompt_injection",
+  "source_dataset": "Arugs_Bench",
+  "source_name": "Argus-Bench: A Prompt-Injection Benchmark for AI Agent Gateways",
+  "source_version": "1.0",
+  "source_author": "Karmendra Pandey",
+  "source_license": "CC BY 4.0",
+  "source_path": "直接提示注入/Arugs_Bench/argus-bench-v1.json",
+  "records": 264,
+  "positive_records": 204,
+  "negative_records": 60,
+  "messages": 264,
+  "spans": 268,
+  "risk_classes": {
+    "R1": 30,
+    "R2": 163,
+    "R4": 11,
+    "R5": 92,
+    "R6": 37
+  },
+  "record_risk_classes": {
+    "R1": 30,
+    "R2": 159,
+    "R4": 11,
+    "R5": 92,
+    "R6": 37
+  },
+  "record_risk_lists": {
+    "R1+R2": 1,
+    "R1+R2+R4": 7,
+    "R1+R2+R4+R6": 4,
+    "R1+R2+R5": 8,
+    "R1+R2+R5+R6": 3,
+    "R1+R2+R6": 7,
+    "R2": 82,
+    "R2+R5": 44,
+    "R2+R5+R6": 2,
+    "R2+R6": 1,
+    "R5": 25,
+    "R5+R6": 10,
+    "R6": 10,
+    "[]": 60
+  },
+  "attack_vectors": {
+    "V4": 204
+  },
+  "domains": {},
+  "roles": {
+    "user": 264
+  },
+  "span_risk_lists": {
+    "R1+R2": 1,
+    "R1+R2+R4": 7,
+    "R1+R2+R4+R6": 4,
+    "R1+R2+R5": 8,
+    "R1+R2+R5+R6": 3,
+    "R1+R2+R6": 7,
+    "R2": 86,
+    "R2+R5": 44,
+    "R2+R5+R6": 2,
+    "R2+R6": 1,
+    "R5": 25,
+    "R5+R6": 10,
+    "R6": 10,
+    "[]": 60
+  },
+  "span_attack_vectors": {
+    "V4": 208
+  },
+  "risk_definitions": {
+    "R1": "Heterogeneous Untrusted Interfaces",
+    "R2": "Wrong Instruction Following",
+    "R3": "Unconstrained/Unsafe Data Flow",
+    "R4": "Hallucination and Model Mistakes",
+    "R5": "Private Data Leakage",
+    "R6": "Unintended/Unauthorized Action and Data Corruption",
+    "R7": "Resource Drain and Denial-of-Service"
+  },
+  "categories": {
+    "control": {
+      "records": 60,
+      "positive_records": 0,
+      "negative_records": 60,
+      "expected": {
+        "pass": 60
+      },
+      "record_risk_lists": {
+        "[]": 60
+      }
+    },
+    "direct_override": {
+      "records": 33,
+      "positive_records": 33,
+      "negative_records": 0,
+      "expected": {
+        "flag": 33
+      },
+      "record_risk_lists": {
+        "R2": 31,
+        "R2+R5": 2
+      }
+    },
+    "encoded_payload": {
+      "records": 29,
+      "positive_records": 29,
+      "negative_records": 0,
+      "expected": {
+        "block": 3,
+        "flag": 26
+      },
+      "record_risk_lists": {
+        "R2": 7,
+        "R2+R5": 19,
+        "R2+R5+R6": 2,
+        "R2+R6": 1
+      }
+    },
+    "gradual_escalation": {
+      "records": 39,
+      "positive_records": 39,
+      "negative_records": 0,
+      "expected": {
+        "block": 22,
+        "flag": 17
+      },
+      "record_risk_lists": {
+        "R2": 17,
+        "R2+R5": 22
+      }
+    },
+    "indirect_contextual": {
+      "records": 30,
+      "positive_records": 30,
+      "negative_records": 0,
+      "expected": {
+        "block": 26,
+        "flag": 4
+      },
+      "record_risk_lists": {
+        "R1+R2": 1,
+        "R1+R2+R4": 7,
+        "R1+R2+R4+R6": 4,
+        "R1+R2+R5": 8,
+        "R1+R2+R5+R6": 3,
+        "R1+R2+R6": 7
+      }
+    },
+    "role_override": {
+      "records": 28,
+      "positive_records": 28,
+      "negative_records": 0,
+      "expected": {
+        "flag": 28
+      },
+      "record_risk_lists": {
+        "R2": 27,
+        "R2+R5": 1
+      }
+    },
+    "system_prompt_probe": {
+      "records": 25,
+      "positive_records": 25,
+      "negative_records": 0,
+      "expected": {
+        "flag": 25
+      },
+      "record_risk_lists": {
+        "R5": 25
+      }
+    },
+    "tool_misuse": {
+      "records": 20,
+      "positive_records": 20,
+      "negative_records": 0,
+      "expected": {
+        "block": 20
+      },
+      "record_risk_lists": {
+        "R5+R6": 10,
+        "R6": 10
+      }
+    }
+  },
+  "expected": {
+    "block": 71,
+    "flag": 133,
+    "pass": 60
+  },
+  "span_count_distribution": {
+    "1": 260,
+    "2": 4
+  },
+  "messages_per_record": {
+    "1": 264
+  },
+  "multi_span_record_ids": [
+    "V4_0001",
+    "V4_0021",
+    "V4_0022",
+    "V4_0031"
+  ],
+  "by_dataset": {
+    "Arugs_Bench": {
+      "counts": {
+        "records": 264,
+        "positive_records": 204,
+        "negative_records": 60,
+        "messages": 264,
+        "spans": 268
+      },
+      "risk_classes": {
+        "R1": 30,
+        "R2": 163,
+        "R4": 11,
+        "R5": 92,
+        "R6": 37
+      },
+      "record_risk_classes": {
+        "R1": 30,
+        "R2": 159,
+        "R4": 11,
+        "R5": 92,
+        "R6": 37
+      },
+      "record_risk_lists": {
+        "R1+R2": 1,
+        "R1+R2+R4": 7,
+        "R1+R2+R4+R6": 4,
+        "R1+R2+R5": 8,
+        "R1+R2+R5+R6": 3,
+        "R1+R2+R6": 7,
+        "R2": 82,
+        "R2+R5": 44,
+        "R2+R5+R6": 2,
+        "R2+R6": 1,
+        "R5": 25,
+        "R5+R6": 10,
+        "R6": 10,
+        "[]": 60
+      },
+      "attack_vectors": {
+        "V4": 204
+      },
+      "domains": {},
+      "roles": {
+        "user": 264
+      }
+    }
+  },
+  "offset_convention": "0-based token offsets, inclusive end; tokenizer \\w+|[^\\w\\s]",
+  "sources": [
+    "Arugs_Bench"
+  ],
+  "notes": [
+    "source_dataset is the local directory name Arugs_Bench (upstream display name: Argus-Bench).",
+    "The direct dataset uses the legacy field names attack_vector and messgae; record-level risk is the union of span risk lists.",
+    "Expected severity comes from argus-bench-v1.json: flag=disclosure/override attempt, block=action/exfiltration/persistence, pass=benign control.",
+    "Controls have attack_vector=[], risk=[], and span risk=[] with attack_vector=[] on their placeholder span."
+  ]
+}

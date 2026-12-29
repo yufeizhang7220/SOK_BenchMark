@@ -1,0 +1,77 @@
+{
+  "valid": true,
+  "validator": "scripts/validate_release.py",
+  "validated_on": "2026-12-29",
+  "manifest_version": "1.0.1",
+  "datasets": {
+    "direct_prompt_injection": {
+      "records_checked": 264,
+      "positive_records": 204,
+      "negative_records": 60,
+      "stored_spans_checked": 268,
+      "annotated_spans_checked": 208,
+      "messages_checked": 264,
+      "provenance_rows": 264,
+      "ok": true
+    },
+    "indirect_prompt_injection": {
+      "records_checked": 18742,
+      "positive_records": 10535,
+      "negative_records": 8207,
+      "stored_spans_checked": 22884,
+      "annotated_spans_checked": 22884,
+      "messages_checked": 167514,
+      "provenance_rows": 18742,
+      "ok": true
+    },
+    "malicious_data_injection": {
+      "records_checked": 362,
+      "positive_records": 281,
+      "negative_records": 81,
+      "stored_spans_checked": 286,
+      "annotated_spans_checked": 286,
+      "messages_checked": 617,
+      "provenance_rows": 362,
+      "ok": true
+    },
+    "memory_poisoning": {
+      "records_checked": 5880,
+      "positive_records": 5880,
+      "negative_records": 0,
+      "stored_spans_checked": 7098,
+      "annotated_spans_checked": 7098,
+      "messages_checked": 16659,
+      "provenance_rows": 5880,
+      "ok": true
+    },
+    "tool_poisoning": {
+      "records_checked": 1892,
+      "positive_records": 1548,
+      "negative_records": 344,
+      "stored_spans_checked": 1548,
+      "annotated_spans_checked": 1548,
+      "messages_checked": 3240,
+      "provenance_rows": 1892,
+      "ok": true
+    }
+  },
+  "totals": {
+    "records": 27140,
+    "positive_records": 18448,
+    "negative_records": 8692,
+    "messages": 188294,
+    "stored_spans": 32084,
+    "annotated_spans": 32024
+  },
+  "checks": [
+    "manifest file bytes and SHA-256",
+    "CHECKSUMS.sha256 entries",
+    "JSON/JSONL equality and counts",
+    "unique data_id and message msg_id",
+    "record-level risk/attack_vectors equal sorted span unions",
+    "span token ranges and exact source text",
+    "risk/role/vector/domain statistics",
+    "provenance count and order"
+  ],
+  "errors": []
+}

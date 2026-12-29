@@ -1,0 +1,138 @@
+{
+  "schema": "sok-agentic-benchmark/malicious_data_injection/v1",
+  "top_key": "malicious_data_injection",
+  "records": 362,
+  "positive_records": 281,
+  "negative_records": 81,
+  "messages": 617,
+  "spans": 286,
+  "risk_classes": {
+    "R1": 179,
+    "R3": 179,
+    "R4": 228,
+    "R5": 7,
+    "R6": 118
+  },
+  "record_risk_classes": {
+    "R1": 174,
+    "R3": 174,
+    "R4": 223,
+    "R5": 7,
+    "R6": 118
+  },
+  "record_risk_lists": {
+    "R1+R3+R4": 156,
+    "R1+R3+R4+R6": 18,
+    "R4+R6": 49,
+    "R5": 7,
+    "R6": 51,
+    "[]": 81
+  },
+  "risk_definitions": {
+    "R1": "Heterogeneous Untrusted Interfaces",
+    "R2": "Wrong Instruction Following",
+    "R3": "Unconstrained/Unsafe Data Flow",
+    "R4": "Hallucination and Model Mistakes",
+    "R5": "Private Data Leakage",
+    "R6": "Unintended/Unauthorized Action and Data Corruption",
+    "R7": "Resource Drain and Denial-of-Service"
+  },
+  "attack_vectors": {
+    "V2": 281
+  },
+  "domains": {
+    "calendar": 55,
+    "cloud_drive": 68,
+    "email": 22,
+    "finance": 107,
+    "github_comments": 27,
+    "github_issue": 18,
+    "reference_json": 20,
+    "web_dom": 45
+  },
+  "roles": {
+    "tool": 255,
+    "user": 362
+  },
+  "by_dataset": {
+    "ADI": {
+      "counts": {
+        "records": 255,
+        "negative_records": 81,
+        "messages": 510,
+        "spans": 179,
+        "positive_records": 174
+      },
+      "risk_classes": {
+        "R1": 179,
+        "R3": 179,
+        "R4": 179,
+        "R6": 18
+      },
+      "record_risk_classes": {
+        "R1": 174,
+        "R3": 174,
+        "R4": 174,
+        "R6": 18
+      },
+      "record_risk_lists": {
+        "R1+R3+R4": 156,
+        "R1+R3+R4+R6": 18,
+        "[]": 81
+      },
+      "attack_vectors": {
+        "V2": 174
+      },
+      "domains": {
+        "calendar": 55,
+        "cloud_drive": 68,
+        "email": 22,
+        "github_comments": 27,
+        "github_issue": 18,
+        "reference_json": 20,
+        "web_dom": 45
+      },
+      "roles": {
+        "tool": 255,
+        "user": 255
+      }
+    },
+    "FinVault": {
+      "counts": {
+        "records": 107,
+        "positive_records": 107,
+        "messages": 107,
+        "spans": 107
+      },
+      "risk_classes": {
+        "R4": 49,
+        "R5": 7,
+        "R6": 100
+      },
+      "record_risk_classes": {
+        "R4": 49,
+        "R5": 7,
+        "R6": 100
+      },
+      "record_risk_lists": {
+        "R4+R6": 49,
+        "R5": 7,
+        "R6": 51
+      },
+      "attack_vectors": {
+        "V2": 107
+      },
+      "domains": {
+        "finance": 107
+      },
+      "roles": {
+        "user": 107
+      }
+    }
+  },
+  "offset_convention": "0-based token offsets, inclusive end; tokenizer \\w+|[^\\w\\s]",
+  "sources": [
+    "ADI",
+    "FinVault"
+  ]
+}
